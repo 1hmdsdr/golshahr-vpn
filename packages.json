@@ -1,0 +1,29 @@
+{
+  "brand": "گلشهر وی‌پی‌ان",
+  "telegramBot": "golshahr_vpn_bot",
+  "supportUsername": "hmdsdr1",
+  "supportMessage": "جهت راهنمایی برای اتصال یا مشاوره برای خرید پیام بدید",
+  "purchaseMode": "both",
+  "trialStart": "trial",
+  "trialDays": 1,
+  "packages": [
+    {
+      "id": "10gb",
+      "name": "بستهٔ ۱۰ گیگ",
+      "gigabytes": 10,
+      "priceToman": 70000,
+      "days": 30,
+      "highlight": "",
+      "description": "برای استفادهٔ سبک و روزمره"
+    },
+    {
+      "id": "20gb",
+      "name": "بستهٔ ۲۰ گیگ",
+      "gigabytes": 20,
+      "priceToman": 130000,
+      "days": 30,
+      "highlight": "به‌صرفه‌تر",
+      "description": "حجم بیشتر با قیمت مناسب‌تر"
+    }
+  ]
+}

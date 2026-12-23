@@ -168,7 +168,7 @@
     dialog.close(); showToast('تلگرام با متن آماده باز شد؛ پیام را مرور کن و خودت بفرست.');
   });
   setupMenu(); setupFaq(); setupTabs(); observeReveals();
-  fetch('data/packages.json')
+  fetch('packages.json')
     .then(response => { if (!response.ok) throw new Error('config'); return response.json(); })
     .then(data => { config = data; renderPackages(); })
     .catch(() => { grid.innerHTML = '<p class="loading-note">در بارگذاری تعرفه‌ها مشکلی پیش آمد. برای دیدن بسته‌ها از ربات تلگرام کمک بگیر.</p>'; grid.setAttribute('aria-busy','false'); });
