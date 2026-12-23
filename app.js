@@ -5,6 +5,7 @@
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const botLink = (bot, start = '') => `https://t.me/${encodeURIComponent(bot)}${start ? `?start=${encodeURIComponent(start)}` : ''}`;
   const grid = document.querySelector('#packageGrid');
+  const faqList = document.querySelector('#faqList');
   const dialog = document.querySelector('.order-dialog');
   const form = document.querySelector('#orderForm');
   const select = document.querySelector('#selectedPackage');
@@ -34,7 +35,7 @@
         ${featured ? `<span class="package-ribbon">${escapeHtml(p.highlight)}</span>` : ''}
         <div class="package-top"><span class="package-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M5 16h14"/><circle cx="12" cy="12" r="9"/></svg></span><span class="package-days">${fa.format(p.days)} روزه</span></div>
         <h3>${escapeHtml(p.name)}</h3><p class="package-description">${escapeHtml(p.description)}</p>
-        <div class="package-price"><strong data-count="${p.priceToman}">${money(p.priceToman)}</strong><small>برای ${fa.format(p.days)} روز</small></div>
+        <div class="package-price"><strong data-count="${p.priceToman}">${money(p.priceToman)}</strong><small>برای ${fa.format(p.days)} روز</small><span class="unit-price">هر گیگ ${featured ? 'فقط ' : ''}${money(p.priceToman / p.gigabytes)}</span></div>
         <ul class="package-details"><li><span aria-hidden="true">✓</span>${fa.format(p.gigabytes)} گیگ حجم</li><li><span aria-hidden="true">✓</span>چند موقعیت اتصال</li><li><span aria-hidden="true">✓</span>تحویل از ربات تلگرام</li></ul>
         <div class="package-actions">${actions}</div>
       </article>`;
@@ -81,20 +82,31 @@
   }
 
   function setupFaq() {
-    document.querySelectorAll('.faq-question').forEach(button => {
-      button.addEventListener('click', () => {
-        const open = button.getAttribute('aria-expanded') === 'true';
-        const panel = document.getElementById(button.getAttribute('aria-controls'));
-        button.setAttribute('aria-expanded', String(!open));
-        if (open) {
-          panel.style.gridTemplateRows = '0fr'; panel.style.opacity = '0';
-          window.setTimeout(() => { panel.hidden = true; }, motionReduced ? 0 : 300);
-        } else {
-          panel.hidden = false;
-          requestAnimationFrame(() => { panel.style.gridTemplateRows = '1fr'; panel.style.opacity = '1'; });
-        }
+    faqList.addEventListener('click', event => {
+      const button = event.target.closest('.faq-question');
+      if (!button || !faqList.contains(button)) return;
+      const opening = button.getAttribute('aria-expanded') !== 'true';
+      faqList.querySelectorAll('.faq-question[aria-expanded="true"]').forEach(openButton => {
+        openButton.setAttribute('aria-expanded', 'false');
+        openButton.closest('.faq-item').classList.remove('is-open');
+        document.getElementById(openButton.getAttribute('aria-controls')).inert = true;
       });
+      if (opening) {
+        button.setAttribute('aria-expanded', 'true');
+        button.closest('.faq-item').classList.add('is-open');
+        document.getElementById(button.getAttribute('aria-controls')).inert = false;
+      }
     });
+  }
+
+  function renderFaq(items) {
+    faqList.innerHTML = items.map((item, index) => `
+      <article class="faq-item reveal">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a${index + 1}" id="faq-q${index + 1}"><span>${escapeHtml(item.question)}</span><i aria-hidden="true"></i></button></h3>
+        <div class="faq-answer" id="faq-a${index + 1}" role="region" aria-labelledby="faq-q${index + 1}" inert><div class="faq-answer-inner"><p>${escapeHtml(item.answer)}</p></div></div>
+      </article>`).join('');
+    faqList.setAttribute('aria-busy', 'false');
+    observeReveals(faqList.querySelectorAll('.reveal'));
   }
 
   function setupTabs() {
@@ -134,7 +146,7 @@
       const el = entry.target, target = Number(el.dataset.count), duration = 720, start = performance.now();
       const step = now => {
         const t = Math.min(1, (now - start) / duration), ease = 1 - Math.pow(1 - t, 3);
-        el.textContent = money(Math.round(target * ease));
+        el.textContent = money(Math.round(target * (0.8 + 0.2 * ease)));
         if (t < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step); observer.unobserve(el);
@@ -168,6 +180,10 @@
     dialog.close(); showToast('تلگرام با متن آماده باز شد؛ پیام را مرور کن و خودت بفرست.');
   });
   setupMenu(); setupFaq(); setupTabs(); observeReveals();
+  fetch('faq.json')
+    .then(response => { if (!response.ok) throw new Error('faq'); return response.json(); })
+    .then(renderFaq)
+    .catch(() => { faqList.innerHTML = '<p class="loading-note">سوال‌ها بارگذاری نشدند. برای راهنمایی به پشتیبانی پیام بده.</p>'; faqList.setAttribute('aria-busy', 'false'); });
   fetch('packages.json')
     .then(response => { if (!response.ok) throw new Error('config'); return response.json(); })
     .then(data => { config = data; renderPackages(); })
