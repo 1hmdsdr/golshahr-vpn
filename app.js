@@ -35,8 +35,8 @@
         ${featured ? `<span class="package-ribbon">${escapeHtml(p.highlight)}</span>` : ''}
         <div class="package-top"><span class="package-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M5 16h14"/><circle cx="12" cy="12" r="9"/></svg></span><span class="package-days">${fa.format(p.days)} روزه</span></div>
         <h3>${escapeHtml(p.name)}</h3><p class="package-description">${escapeHtml(p.description)}</p>
-        <div class="package-price"><strong data-count="${p.priceToman}">${money(p.priceToman)}</strong><small>برای ${fa.format(p.days)} روز</small><span class="unit-price">هر گیگ ${featured ? 'فقط ' : ''}${money(p.priceToman / p.gigabytes)}</span></div>
-        <ul class="package-details"><li><span aria-hidden="true">✓</span>${fa.format(p.gigabytes)} گیگ حجم</li><li><span aria-hidden="true">✓</span>چند موقعیت اتصال</li><li><span aria-hidden="true">✓</span>تحویل از ربات تلگرام</li></ul>
+        <div class="package-price"><strong data-count="${p.priceToman}">${money(p.priceToman)}</strong><span class="unit-price">هر گیگ ${featured ? 'فقط ' : ''}${money(p.priceToman / p.gigabytes)}</span></div>
+        <ul class="package-details"><li><span aria-hidden="true">✓</span>${fa.format(p.gigabytes)} گیگ حجم</li><li><span aria-hidden="true">✓</span>مولتی لوکیشن</li><li><span aria-hidden="true">✓</span>تحویل از ربات تلگرام</li></ul>
         <div class="package-actions">${actions}</div>
       </article>`;
     }).join('');
