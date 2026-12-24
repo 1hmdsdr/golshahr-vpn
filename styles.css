@@ -71,15 +71,15 @@
 .platform-icon.windows{color:#0879c9}
 .platform-label{display:block;color:var(--ink);font-size:.84rem;font-weight:750;line-height:1.25}
 .guide-panel ol{list-style-type:persian;padding-right:1.55em}
-.support-hours,.footer-hours{display:block;color:rgba(255,255,255,.68);font-size:.78rem;line-height:1.65;margin-top:7px}
-.footer-hours{color:var(--muted);margin-top:3px}
+.support-hours{display:block;color:rgba(255,255,255,.68);font-size:.78rem;line-height:1.65;margin-top:7px}
+
 @media(max-width:760px){
   .brand{gap:8px;max-width:calc(100% - 58px)}
   .brand strong,.footer-brand strong{font-size:1.5rem}
   .brand small,.footer-brand small{font-size:1.3125rem}
   #pricingTitle{font-size:1.75rem}
   .guide-device{min-height:100px}
-  .support-hours,.footer-hours{font-size:15px}
+  .support-hours{font-size:15px}
   .footer-inner{align-items:flex-start}
   .footer-links{flex:1 1 100%;min-width:0;max-width:100%;align-items:flex-start}
   .footer-links a{white-space:normal;overflow-wrap:anywhere}
