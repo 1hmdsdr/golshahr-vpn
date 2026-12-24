@@ -106,10 +106,7 @@
 .device-art .device-android-mark{fill:#299b5a;stroke:none;stroke-width:0}
 .device-art .device-apple-mark{fill:#211f1f;stroke:none;stroke-width:0}
 .device-art .device-windows-mark{fill:#1685c5;stroke:none;stroke-width:0}
-.device-art .device-status{fill:#e7f0e8;stroke:rgba(15,77,58,.2);stroke-width:.8}
-.device-art .device-status-dot{fill:#299b5a;stroke:none}
-.device-art .device-status-text,.device-art .device-macos-label{fill:#0f4d3a;stroke:none;font-family:Estedad,system-ui,sans-serif;font-weight:750;text-anchor:middle;dominant-baseline:middle;direction:rtl;unicode-bidi:bidi-override}
-.device-art .device-status-text{font-size:10.5px}
+.device-art .device-macos-label{fill:#0f4d3a;stroke:none;font-family:Estedad,system-ui,sans-serif;font-weight:750;text-anchor:middle;dominant-baseline:middle;direction:rtl;unicode-bidi:bidi-override}
 .device-art .device-macos-label{font-size:13px}
 .device-art .device-base{fill:#d8c9ad;stroke:#ad9466;stroke-width:1}
 .device-art .device-base-highlight{fill:#b9a783;stroke:none}
