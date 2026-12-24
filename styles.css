@@ -88,3 +88,42 @@
   #pricingTitle{font-size:1.65rem}
   .footer-links{gap:6px 14px}
 }
+
+
+/* Round five: flexible packages and compact illustrated device frames. */
+.custom-package-strip{max-width:850px;margin:16px auto 0;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px;border:1px dashed rgba(15,77,58,.32);border-radius:18px;background:rgba(255,254,251,.48)}
+.custom-package-strip h3{margin:0 0 3px;color:var(--green);font-size:1.08rem;font-weight:800}
+.custom-package-strip p{margin:0;color:var(--muted);font-size:.9rem}
+.custom-package-strip .button{flex:0 0 auto;min-height:44px}
+.guide-panel{grid-template-columns:minmax(160px,210px) minmax(0,1fr);align-items:start;gap:25px;animation:guide-panel-in .36s cubic-bezier(.2,.75,.25,1) both}
+.guide-device{min-height:0;padding:0;display:flex;align-items:center;justify-content:center;overflow:visible;background:transparent;isolation:isolate}
+.device-art{display:block;width:100%;height:auto;overflow:visible;fill:none;stroke:none;stroke-width:0;filter:drop-shadow(0 9px 9px rgba(42,33,24,.2));transform-origin:50% 55%;animation:device-float 4.8s ease-in-out infinite}
+.device-phone .device-art{height:205px;width:auto;max-width:100%}
+.device-laptop .device-art{width:min(100%,250px);max-height:205px}
+.device-art .device-bezel{fill:#183d32;stroke:#d8a63e;stroke-width:1.6}
+.device-art .device-screen{fill:#fbf6ec;stroke:#d8c9ad;stroke-width:.8}
+.device-art .device-camera,.device-art .device-island{fill:#211f1f;stroke:none}
+.device-art .device-android-mark{fill:#299b5a;stroke:none;stroke-width:0}
+.device-art .device-apple-mark{fill:#211f1f;stroke:none;stroke-width:0}
+.device-art .device-windows-mark{fill:#1685c5;stroke:none;stroke-width:0}
+.device-art .device-status{fill:#e7f0e8;stroke:rgba(15,77,58,.2);stroke-width:.8}
+.device-art .device-status-dot{fill:#299b5a;stroke:none}
+.device-art .device-status-text,.device-art .device-macos-label{fill:#0f4d3a;stroke:none;font-family:Estedad,system-ui,sans-serif;font-weight:750;text-anchor:middle;dominant-baseline:middle;direction:rtl;unicode-bidi:bidi-override}
+.device-art .device-status-text{font-size:10.5px}
+.device-art .device-macos-label{font-size:13px}
+.device-art .device-base{fill:#d8c9ad;stroke:#ad9466;stroke-width:1}
+.device-art .device-base-highlight{fill:#b9a783;stroke:none}
+@keyframes device-float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+@keyframes guide-panel-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+  .custom-package-strip{max-width:450px;align-items:stretch;flex-direction:column;gap:12px;padding:16px}
+  .custom-package-strip p{font-size:15px}
+  .custom-package-strip .button{width:100%}
+  .guide-panel{grid-template-columns:minmax(0,1fr);gap:13px;padding:20px 20px 10px}
+  .guide-device{height:205px;max-height:220px}
+  .device-phone .device-art{height:198px;width:auto;max-width:100%}
+  .device-laptop .device-art{height:185px;width:auto;max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){.device-art,.guide-panel{animation:none!important;transform:none!important}}
+
+.device-art .device-macos-label{direction:ltr;unicode-bidi:normal}

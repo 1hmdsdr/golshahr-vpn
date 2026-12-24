@@ -15,7 +15,10 @@
       "highlight": "",
       "description": "برای استفادهٔ سبک و روزمره",
       "priceDisplay": "۷۰٬۰۰۰ تومان",
-      "unitPriceDisplay": "۷٬۰۰۰ تومان"
+      "unitPriceDisplay": "۷٬۰۰۰ تومان",
+      "features": [
+        "بدون محدودیت کاربر"
+      ]
     },
     {
       "id": "20gb",
@@ -26,7 +29,10 @@
       "highlight": "به‌صرفه‌تر",
       "description": "حجم بیشتر با قیمت مناسب‌تر",
       "priceDisplay": "۱۳۰٬۰۰۰ تومان",
-      "unitPriceDisplay": "۶٬۵۰۰ تومان"
+      "unitPriceDisplay": "۶٬۵۰۰ تومان",
+      "features": [
+        "بدون محدودیت کاربر"
+      ]
     }
   ]
 }
