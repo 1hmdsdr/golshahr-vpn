@@ -2,8 +2,7 @@
   "brand": "گلشهر وی‌پی‌ان",
   "telegramBot": "golshahr_vpn_bot",
   "supportUsername": "hmdsdr1",
-  "supportMessage": "جهت راهنمایی برای اتصال یا مشاوره برای خرید پیام بدید",
-  "purchaseMode": "both",
+  "supportMessage": "برای راهنمایی اتصال یا انتخاب بسته، کنار تو هستیم.",
   "trialStart": "trial",
   "trialDays": 1,
   "packages": [
