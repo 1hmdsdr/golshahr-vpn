@@ -2,7 +2,7 @@
   "brand": "گلشهر وی‌پی‌ان",
   "telegramBot": "golshahr_vpn_bot",
   "supportUsername": "hmdsdr1",
-  "supportMessage": "برای راهنمایی اتصال یا انتخاب بسته، کنار تو هستیم.",
+  "supportMessage": "برای راهنمایی اتصال یا انتخاب بسته، کنارت هستیم.",
   "trialStart": "trial",
   "trialDays": 1,
   "packages": [
@@ -13,7 +13,9 @@
       "priceToman": 70000,
       "days": 30,
       "highlight": "",
-      "description": "برای استفادهٔ سبک و روزمره"
+      "description": "برای استفادهٔ سبک و روزمره",
+      "priceDisplay": "۷۰٬۰۰۰ تومان",
+      "unitPriceDisplay": "۷٬۰۰۰ تومان"
     },
     {
       "id": "20gb",
@@ -22,7 +24,9 @@
       "priceToman": 130000,
       "days": 30,
       "highlight": "به‌صرفه‌تر",
-      "description": "حجم بیشتر با قیمت مناسب‌تر"
+      "description": "حجم بیشتر با قیمت مناسب‌تر",
+      "priceDisplay": "۱۳۰٬۰۰۰ تومان",
+      "unitPriceDisplay": "۶٬۵۰۰ تومان"
     }
   ]
 }

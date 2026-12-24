@@ -33,11 +33,6 @@
 .download-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 14px;border:1px solid rgba(15,77,58,.26);border-radius:12px;color:var(--green);font-size:15px;font-weight:700;line-height:1.5;transition:background .2s,border-color .2s}
 .download-link:hover{background:#e9f0e8;border-color:var(--green)}
 .download-link:focus-visible,.faq-question:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.guide-availability{margin:13px 0 0;color:var(--muted);font-size:15px}
-.guide-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
-.guide-figure{min-width:0;margin:0;text-align:center}
-.guide-figure img{width:100%;height:auto;border-radius:14px}
-.guide-figure figcaption{margin-top:6px;color:var(--muted);font-size:15px;line-height:1.55}
 .desktop-nav a,.footer-links a{display:inline-flex;align-items:center;min-height:44px}
 .brand{min-height:46px}
 @media(max-width:900px){.desktop-nav{gap:12px}.header-inner{gap:12px}.desktop-nav a{font-size:15px}.header-cta{padding-inline:14px}}
@@ -45,7 +40,6 @@
   body{font-size:16px}
   .eyebrow,.brand small,.trust-row,.trust-row i,.package-ribbon,.package-days,.package-description,.unit-price,.package-details,.pricing-note,.trial-mark small,.trial-text>p:last-child,.feature-card p,.step p,.steps-intro>p:not(.eyebrow),.faq-heading>p:not(.eyebrow),.guide-tab,.guide-kicker,.guide-panel ol,.guide-footnote,.faq-answer p,.footer-inner>p,.footer-links a,.copyright,.floating-support{font-size:15px}
   .guide-tab{padding-inline:8px}
-  .guide-figures{gap:8px}
   .guide-panel{min-width:0}
   .footer-links{flex-wrap:wrap;gap:8px 18px}
   .text-link{min-height:44px;align-items:center}
@@ -61,4 +55,36 @@
 .floating-support{display:none!important}
 @media(max-width:900px){
   .button,.header-cta,.text-link,.eyebrow,.brand small,.trust-row,.trust-row i,.package-ribbon,.package-days,.package-description,.unit-price,.package-details,.pricing-note,.trial-mark small,.trial-text>p:last-child,.support-inner>div>p:last-child,.feature-card p,.step p,.steps-intro>p:not(.eyebrow),.faq-heading>p:not(.eyebrow),.guide-tab,.guide-kicker,.guide-panel ol,.guide-footnote,.faq-answer p,.footer-inner>p,.footer-links a,.copyright{font-size:15px}
+}
+
+
+/* Round-four: stronger two-line wordmarks, platform-aware guide icons, and resilient small-screen text. */
+.brand span{line-height:1.04;min-width:0}
+.brand strong,.footer-brand strong{font-size:1.5rem;line-height:1.05;font-weight:850}
+.brand small,.footer-brand small{font-size:1.3125rem;line-height:1.05;font-weight:750;margin-top:3px}
+#pricingTitle{text-wrap:balance}
+.guide-device::before,.guide-device::after{content:none;display:none}
+.guide-device{gap:7px;padding:16px 10px}
+.platform-icon{display:block;width:2.65rem;height:2.65rem;color:var(--green);fill:currentColor;stroke:none;stroke-width:0}
+.platform-icon.android{color:#299b5a}
+.platform-icon.apple,.platform-icon.mac{color:#211f1f}
+.platform-icon.windows{color:#0879c9}
+.platform-label{display:block;color:var(--ink);font-size:.84rem;font-weight:750;line-height:1.25}
+.guide-panel ol{list-style-type:persian;padding-right:1.55em}
+.support-hours,.footer-hours{display:block;color:rgba(255,255,255,.68);font-size:.78rem;line-height:1.65;margin-top:7px}
+.footer-hours{color:var(--muted);margin-top:3px}
+@media(max-width:760px){
+  .brand{gap:8px;max-width:calc(100% - 58px)}
+  .brand strong,.footer-brand strong{font-size:1.5rem}
+  .brand small,.footer-brand small{font-size:1.3125rem}
+  #pricingTitle{font-size:1.75rem}
+  .guide-device{min-height:100px}
+  .support-hours,.footer-hours{font-size:15px}
+  .footer-inner{align-items:flex-start}
+  .footer-links{flex:1 1 100%;min-width:0;max-width:100%;align-items:flex-start}
+  .footer-links a{white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:390px){
+  #pricingTitle{font-size:1.65rem}
+  .footer-links{gap:6px 14px}
 }
