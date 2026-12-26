@@ -10,12 +10,12 @@
       "id": "10gb",
       "name": "بستهٔ ۱۰ گیگ",
       "gigabytes": 10,
-      "priceToman": 70000,
+      "priceToman": 75000,
       "days": 30,
       "highlight": "",
       "description": "برای استفادهٔ سبک و روزمره",
-      "priceDisplay": "۷۰٬۰۰۰ تومان",
-      "unitPriceDisplay": "۷٬۰۰۰ تومان",
+      "priceDisplay": "۷۵٬۰۰۰ تومان",
+      "unitPriceDisplay": "۷٬۵۰۰ تومان",
       "features": [
         "بدون محدودیت کاربر"
       ]
@@ -24,12 +24,12 @@
       "id": "20gb",
       "name": "بستهٔ ۲۰ گیگ",
       "gigabytes": 20,
-      "priceToman": 130000,
+      "priceToman": 140000,
       "days": 30,
       "highlight": "به‌صرفه‌تر",
       "description": "حجم بیشتر با قیمت مناسب‌تر",
-      "priceDisplay": "۱۳۰٬۰۰۰ تومان",
-      "unitPriceDisplay": "۶٬۵۰۰ تومان",
+      "priceDisplay": "۱۴۰٬۰۰۰ تومان",
+      "unitPriceDisplay": "۷٬۰۰۰ تومان",
       "features": [
         "بدون محدودیت کاربر"
       ]
